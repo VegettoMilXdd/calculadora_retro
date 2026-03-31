@@ -1,0 +1,400 @@
+/* --- Temas Alternativos (41-60) --- */
+body.theme-ruby {
+    --bg-body: #8e162c;
+    --bg-calculator: #e0115f;
+    --bg-display-screen: #2e0810;
+    --bg-display-bezel: #8e162c;
+    --bg-btn-numeric: #f19cbb;
+    --bg-btn-operator: #d43c6c;
+    --bg-btn-equals: #ffffff;
+
+    --text-display: #f19cbb;
+    --text-btn-special: #8e162c;
+    --text-display-bg-char: rgba(241, 156, 187, 0.1);
+    --text-history: #f19cbb;
+
+    --border-main: #8e162c;
+    --shadow-dark: #8e162c;
+    --shadow-medium: #b3124a;
+    --shadow-light: #ff4d8a;
+}
+
+body.theme-sapphire {
+    --bg-body: #f0f8ff;
+    --bg-calculator: #0f52ba;
+    --bg-display-screen: #002366;
+    --bg-display-bezel: #082567;
+    --bg-btn-numeric: #87cefa;
+    --bg-btn-operator: #5072a7;
+    --bg-btn-equals: #ffffff;
+
+    --text-display: #ffffff;
+    --text-btn-special: #002366;
+    --text-display-bg-char: rgba(255, 255, 255, 0.1);
+    --text-history: #002366;
+
+    --border-main: #082567;
+    --shadow-dark: #082567;
+    --shadow-medium: #0c4191;
+    --shadow-light: #5091f2;
+}
+
+body.theme-amethyst {
+    --bg-body: #f2f2f2;
+    --bg-calculator: #9966cc;
+    --bg-display-screen: #3d2b56;
+    --bg-display-bezel: #6a4a8f;
+    --bg-btn-numeric: #e6d9f2;
+    --bg-btn-operator: #b28cd9;
+    --bg-btn-equals: #ffffff;
+
+    --text-display: #e6d9f2;
+    --text-btn-special: #3d2b56;
+    --text-display-bg-char: rgba(230, 217, 242, 0.1);
+    --text-history: #3d2b56;
+
+    --border-main: #6a4a8f;
+    --shadow-dark: #6a4a8f;
+    --shadow-medium: #8059b3;
+    --shadow-light: #c5a6e6;
+}
+
+body.theme-paper {
+    --bg-body: #e0e0e0;
+    --bg-calculator: #fafafa;
+    --bg-display-screen: #f5f5f5;
+    --bg-display-bezel: #eeeeee;
+    --bg-btn-numeric: #ffffff;
+    --bg-btn-operator: #e0e0e0;
+    --bg-btn-equals: #424242;
+
+    --text-display: #212121;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(33, 33, 33, 0.1);
+    --text-history: #212121;
+
+    --border-main: #bdbdbd;
+    --shadow-dark: #bdbdbd;
+    --shadow-medium: #d4d4d4;
+    --shadow-light: #ffffff;
+}
+
+body.theme-silver {
+    --bg-body: #e5e4e2;
+    --bg-calculator: #c0c0c0;
+    --bg-display-screen: #36454f;
+    --bg-display-bezel: #808080;
+    --bg-btn-numeric: #f5f5f5;
+    --bg-btn-operator: #a9a9a9;
+    --bg-btn-equals: #ffffff;
+
+    --text-display: #ffffff;
+    --text-btn-special: #36454f;
+    --text-display-bg-char: rgba(255, 255, 255, 0.1);
+    --text-history: #36454f;
+
+    --border-main: #808080;
+    --shadow-dark: #808080;
+    --shadow-medium: #a9a9a9;
+    --shadow-light: #dcdcdc;
+}
+
+body.theme-bronze {
+    --bg-body: #614e1a;
+    --bg-calculator: #cd7f32;
+    --bg-display-screen: #4a3b1d;
+    --bg-display-bezel: #8c581d;
+    --bg-btn-numeric: #e8b382;
+    --bg-btn-operator: #b87333;
+    --bg-btn-equals: #ffffff;
+
+    --text-display: #ffffff;
+    --text-btn-special: #4a3b1d;
+    --text-display-bg-char: rgba(255, 255, 255, 0.1);
+    --text-history: #4a3b1d;
+
+    --border-main: #8c581d;
+    --shadow-dark: #8c581d;
+    --shadow-medium: #a5672a;
+    --shadow-light: #d49a5a;
+}
+
+body.theme-gothic {
+    --bg-body: #121212;
+    --bg-calculator: #2d2d2d;
+    --bg-display-screen: #1f1f1f;
+    --bg-display-bezel: #000000;
+    --bg-btn-numeric: #4b0082;
+    --bg-btn-operator: #8a2be2;
+    --bg-btn-equals: #c71585;
+
+    --text-display: #e0e0e0;
+    --text-btn-special: #e0e0e0;
+    --text-display-bg-char: rgba(224, 224, 224, 0.1);
+    --text-history: #e0e0e0;
+
+    --border-main: #000000;
+    --shadow-dark: #000000;
+    --shadow-medium: #1f1f1f;
+    --shadow-light: #5a5a5a;
+}
+
+body.theme-autumn {
+    --bg-body: #f4a261;
+    --bg-calculator: #e76f51;
+    --bg-display-screen: #2a9d8f;
+    --bg-display-bezel: #264653;
+    --bg-btn-numeric: #f4a261;
+    --bg-btn-operator: #e9c46a;
+    --bg-btn-equals: #d62828;
+
+    --text-display: #ffffff;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(255, 255, 255, 0.15);
+    --text-history: #264653;
+
+    --border-main: #264653;
+    --shadow-dark: #264653;
+    --shadow-medium: #c45b41;
+    --shadow-light: #f6b89a;
+}
+
+body.theme-spring {
+    --bg-body: #f0fff0;
+    --bg-calculator: #98fb98;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #8fbc8f;
+    --bg-btn-numeric: #f5fffa;
+    --bg-btn-operator: #ffb6c1;
+    --bg-btn-equals: #ff69b4;
+
+    --text-display: #2e8b57;
+    --text-btn-special: #2e8b57;
+    --text-display-bg-char: rgba(46, 139, 87, 0.1);
+    --text-history: #2e8b57;
+
+    --border-main: #8fbc8f;
+    --shadow-dark: #8fbc8f;
+    --shadow-medium: #b3e6b3;
+    --shadow-light: #ffffff;
+}
+
+body.theme-winter {
+    --bg-body: #e6f7ff;
+    --bg-calculator: #b3e0ff;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #80c1ff;
+    --bg-btn-numeric: #d9f1ff;
+    --bg-btn-operator: #99ccff;
+    --bg-btn-equals: #4da6ff;
+
+    --text-display: #003366;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(0, 51, 102, 0.1);
+    --text-history: #003366;
+
+    --border-main: #80c1ff;
+    --shadow-dark: #80c1ff;
+    --shadow-medium: #a6d9ff;
+    --shadow-light: #ffffff;
+}
+
+body.theme-candy {
+    --bg-body: #ffebf5;
+    --bg-calculator: #ff80bf;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #ff4da6;
+    --bg-btn-numeric: #ffcce5;
+    --bg-btn-operator: #ffb3d9;
+    --bg-btn-equals: #33ccff;
+
+    --text-display: #800040;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(128, 0, 64, 0.1);
+    --text-history: #800040;
+
+    --border-main: #ff4da6;
+    --shadow-dark: #ff4da6;
+    --shadow-medium: #ff99cc;
+    --shadow-light: #ffe6f2;
+}
+
+body.theme-steampunk {
+    --bg-body: #8b4513;
+    --bg-calculator: #cd853f;
+    --bg-display-screen: #2f4f4f;
+    --bg-display-bezel: #a0522d;
+    --bg-btn-numeric: #deb887;
+    --bg-btn-operator: #d2691e;
+    --bg-btn-equals: #b8860b;
+
+    --text-display: #f5deb3;
+    --text-btn-special: #f5deb3;
+    --text-display-bg-char: rgba(245, 222, 179, 0.1);
+    --text-history: #f5deb3;
+
+    --border-main: #a0522d;
+    --shadow-dark: #a0522d;
+    --shadow-medium: #b97a46;
+    --shadow-light: #e6c9a0;
+}
+
+body.theme-ocean-deep {
+    --bg-body: #000033;
+    --bg-calculator: #003366;
+    --bg-display-screen: #00001a;
+    --bg-display-bezel: #000000;
+    --bg-btn-numeric: #006699;
+    --bg-btn-operator: #0099cc;
+    --bg-btn-equals: #33ccff;
+
+    --text-display: #ccffff;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(204, 255, 255, 0.1);
+    --text-history: #ccffff;
+
+    --border-main: #0099cc;
+    --shadow-dark: #000000;
+    --shadow-medium: #001a33;
+    --shadow-light: #004d80;
+}
+
+body.theme-volcano {
+    --bg-body: #1a0000;
+    --bg-calculator: #660000;
+    --bg-display-screen: #0d0d0d;
+    --bg-display-bezel: #000000;
+    --bg-btn-numeric: #ff3300;
+    --bg-btn-operator: #ff6600;
+    --bg-btn-equals: #ff9933;
+
+    --text-display: #ffff99;
+    --text-btn-special: #000000;
+    --text-display-bg-char: rgba(255, 255, 153, 0.1);
+    --text-history: #ffff99;
+
+    --border-main: #ff3300;
+    --shadow-dark: #000000;
+    --shadow-medium: #330000;
+    --shadow-light: #990000;
+}
+
+body.theme-sky {
+    --bg-body: #87ceeb;
+    --bg-calculator: #f0f8ff;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #add8e6;
+    --bg-btn-numeric: #e6f7ff;
+    --bg-btn-operator: #b0e0e6;
+    --bg-btn-equals: #4682b4;
+
+    --text-display: #1e90ff;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(30, 144, 255, 0.1);
+    --text-history: #1e90ff;
+
+    --border-main: #add8e6;
+    --shadow-dark: #add8e6;
+    --shadow-medium: #cceeff;
+    --shadow-light: #ffffff;
+}
+
+body.theme-royal {
+    --bg-body: #4b0082;
+    --bg-calculator: #8a2be2;
+    --bg-display-screen: #ffd700;
+    --bg-display-bezel: #4b0082;
+    --bg-btn-numeric: #9932cc;
+    --bg-btn-operator: #ba55d3;
+    --bg-btn-equals: #e6e6fa;
+
+    --text-display: #4b0082;
+    --text-btn-special: #e6e6fa;
+    --text-display-bg-char: rgba(75, 0, 130, 0.15);
+    --text-history: #e6e6fa;
+
+    --border-main: #4b0082;
+    --shadow-dark: #4b0082;
+    --shadow-medium: #6c1e9e;
+    --shadow-light: #ad6ee5;
+}
+
+body.theme-slate {
+    --bg-body: #708090;
+    --bg-calculator: #f8f8ff;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #dcdcdc;
+    --bg-btn-numeric: #f5f5f5;
+    --bg-btn-operator: #d3d3d3;
+    --bg-btn-equals: #a9a9a9;
+
+    --text-display: #2f4f4f;
+    --text-btn-special: #2f4f4f;
+    --text-display-bg-char: rgba(47, 79, 79, 0.1);
+    --text-history: #2f4f4f;
+
+    --border-main: #dcdcdc;
+    --shadow-dark: #dcdcdc;
+    --shadow-medium: #e6e6e6;
+    --shadow-light: #ffffff;
+}
+
+body.theme-jade {
+    --bg-body: #f0fff0;
+    --bg-calculator: #00a86b;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #2e8b57;
+    --bg-btn-numeric: #98fb98;
+    --bg-btn-operator: #3cb371;
+    --bg-btn-equals: #20b2aa;
+
+    --text-display: #006400;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(0, 100, 0, 0.1);
+    --text-history: #006400;
+
+    --border-main: #2e8b57;
+    --shadow-dark: #2e8b57;
+    --shadow-medium: #359c63;
+    --shadow-light: #adffad;
+}
+
+body.theme-coral {
+    --bg-body: #fff0f5;
+    --bg-calculator: #ff7f50;
+    --bg-display-screen: #ffffff;
+    --bg-display-bezel: #ff6347;
+    --bg-btn-numeric: #ffa07a;
+    --bg-btn-operator: #ff8c69;
+    --bg-btn-equals: #e9967a;
+
+    --text-display: #8b0000;
+    --text-btn-special: #ffffff;
+    --text-display-bg-char: rgba(139, 0, 0, 0.1);
+    --text-history: #8b0000;
+
+    --border-main: #ff6347;
+    --shadow-dark: #ff6347;
+    --shadow-medium: #ff725a;
+    --shadow-light: #ffb399;
+}
+
+body.theme-obsidian {
+    --bg-body: #0a0a0a;
+    --bg-calculator: #1a1a1a;
+    --bg-display-screen: #000000;
+    --bg-display-bezel: #000000;
+    --bg-btn-numeric: #333333;
+    --bg-btn-operator: #4d4d4d;
+    --bg-btn-equals: #ffffff;
+
+    --text-display: #e0e0e0;
+    --text-btn-special: #000000;
+    --text-display-bg-char: rgba(224, 224, 224, 0.1);
+    --text-history: #e0e0e0;
+
+    --border-main: #4d4d4d;
+    --shadow-dark: #000000;
+    --shadow-medium: #1a1a1a;
+    --shadow-light: #4d4d4d;
+}

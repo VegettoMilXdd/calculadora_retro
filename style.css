@@ -1,0 +1,434 @@
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Usar min-height para mejor responsiveness */
+    margin: 0;
+    background-color: var(--bg-body);
+    overflow-x: hidden; /* Previene la barra de scroll horizontal por la sombra */
+    font-family: 'VT323', monospace; /* Fuente pixelada/retro */
+}
+
+.main-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.calculator {
+    width: 320px;
+    max-width: 100%; /* Asegura que se encoja en pantallas muy pequeñas */
+    background-color: var(--bg-calculator);
+    border: 2px solid var(--border-main);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 8px 8px 0px var(--shadow-dark),
+            inset 2px 2px 0px var(--shadow-light),
+                inset -2px -2px 0px var(--shadow-medium);
+}
+
+.display-container {
+    position: relative; /* Necesario para posicionar la capa de fondo */
+    background-color: var(--bg-display-bezel);
+    border: 2px solid var(--border-main);
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 20px;
+    box-shadow: inset 3px 3px 0px var(--shadow-dark);
+    overflow: hidden; /* Oculta el desbordamiento de la animación de scanlines */
+}
+
+/* Efecto de Scanlines para la pantalla */
+.display-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.15));
+    background-size: 100% 4px;
+    pointer-events: none;
+    animation: scanline 10s linear infinite;
+}
+
+#display {
+    width: 100%;
+    height: 50px;
+    border: none;
+    background-color: var(--bg-display-screen);
+    color: var(--text-display);
+    text-align: right;
+    font-size: 2.5rem;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-family: 'VT323', monospace;
+    outline: none;
+}
+
+/* Nueva capa superpuesta para el efecto de píxeles "apagados" */
+#display-background {
+    position: absolute;
+    top: 5px; /* Alinear con el padding del contenedor */
+    left: 5px;
+    width: calc(100% - 10px); /* Rellenar el espacio dentro del padding */
+    height: 50px;
+    border: none;
+    background: transparent;
+    color: var(--text-display-bg-char);
+    text-align: right;
+    font-size: 2.5rem;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-family: 'VT323', monospace;
+    outline: none;
+    pointer-events: none; /* Asegura que no capture clics del ratón */
+}
+
+.pre-buttons-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-block {
+    width: 100%;
+    padding: 8px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    border: 2px solid var(--border-main);
+    background-color: var(--bg-btn-numeric);
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--shadow-medium);
+    transition: all 0.05s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    height: 60px;
+    border: 2px solid var(--border-main);
+    border-radius: 5px;
+    background-color: var(--bg-btn-numeric);
+    font-size: 1.8rem;
+    font-family: 'VT323', monospace;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--shadow-medium),
+                inset 1px 1px 0px var(--shadow-light);
+    outline: none;
+    transition: all 0.05s ease-in-out;
+}
+
+.btn:active, .btn.keyboard-active {
+    box-shadow: 1px 1px 0px var(--shadow-medium),
+                inset 1px 1px 0px var(--shadow-light);
+    transform: translate(2px, 2px);
+}
+
+.btn.operator {
+    background-color: var(--bg-btn-operator);
+    color: var(--text-btn-special);
+}
+
+.btn.equals {
+    background-color: var(--bg-btn-equals);
+    color: var(--text-btn-special);
+    grid-column: 4 / 5;
+    grid-row: 4 / 6; /* Ocupa dos filas */
+    height: auto;
+}
+
+#zero-btn {
+    grid-column: 1 / 3; /* Ocupa dos columnas */
+}
+
+.option-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--shadow-medium);
+}
+
+#mute-btn.muted {
+    background-color: var(--bg-btn-operator);
+}
+
+/* --- Contenedor del Historial --- */
+.history-container {
+    width: 200px;
+    max-width: 100%; /* Asegura que se encoja en pantallas muy pequeñas */
+    height: 420px;
+    background-color: var(--bg-calculator);
+    border: 2px solid var(--border-main);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 8px 8px 0px var(--shadow-dark);
+    flex-direction: column;
+}
+
+.history-title {
+    margin: 0 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--shadow-medium);
+    color: var(--text-display);
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.btn-block:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--shadow-medium);
+}
+
+/* --- Modal de Opciones --- */
+#options-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1001;
+}
+
+#options-modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1002;
+    width: 280px;
+    background-color: var(--bg-calculator);
+    border: 2px solid var(--border-main);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 8px 8px 0px var(--shadow-dark);
+    display: none;
+    flex-direction: column;
+}
+
+#options-modal.is-open {
+    display: flex;
+}
+
+#close-options-btn {
+    display: block;
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: var(--text-display);
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.options-title {
+    margin: 0 0 15px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--shadow-medium);
+    color: var(--text-display);
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+#history-log {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Ocupa el espacio vertical disponible */
+    overflow-y: auto;
+    font-size: 1.2rem;
+    color: var(--text-history);
+    padding-right: 5px; /* Espacio para la barra de scroll */
+}
+
+.options-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    border: 2px solid var(--border-main);
+    background-color: var(--bg-btn-numeric);
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--shadow-medium);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-item {
+    padding: 2px 5px;
+    cursor: pointer;
+}
+
+/* --- Panel de Temas --- */
+.theme-selector {
+    display: none; /* Oculto por defecto, se muestra con JS */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    width: 300px;
+    height: 80vh;
+    max-height: 500px;
+    background-color: var(--bg-calculator);
+    border: 2px solid var(--border-main);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 8px 8px 0px var(--shadow-dark);
+    flex-direction: column;
+}
+
+.theme-selector.is-open {
+    display: flex;
+}
+.theme-title {
+    margin: 0 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--shadow-medium);
+    color: var(--text-display);
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+#theme-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Ocupa el espacio disponible */
+    overflow-y: auto; /* Añade scroll si es necesario */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-right: 5px; /* Espacio para la barra de scroll */
+}
+
+.theme-btn {
+    width: 100%;
+    padding: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem; /* Ajustado para el nuevo layout */
+    border: 2px solid var(--border-main);
+    background-color: var(--bg-btn-numeric);
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--shadow-medium);
+}
+
+.theme-btn.active {
+    background-color: var(--bg-btn-equals);
+    color: var(--text-btn-special);
+    box-shadow: 1px 1px 0px var(--shadow-medium);
+}
+
+/* --- Elementos del Modal de Temas (móvil) --- */
+#close-themes-btn {
+    display: block;
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: var(--text-display);
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+#theme-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+}
+
+/* --- Estilos de la Barra de Desplazamiento --- */
+/* Para Webkit (Chrome, Safari, Edge) */
+body::-webkit-scrollbar,
+#history-log::-webkit-scrollbar, #theme-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track,
+#history-log::-webkit-scrollbar-track, #theme-list::-webkit-scrollbar-track {
+    background: transparent; /* Fondo transparente */
+}
+
+body::-webkit-scrollbar-thumb,
+#history-log::-webkit-scrollbar-thumb, #theme-list::-webkit-scrollbar-thumb {
+    background-color: var(--shadow-medium);
+    border-radius: 4px;
+}
+
+/* Para Firefox */
+#history-log, #theme-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--shadow-medium) transparent;
+}
+
+/* Animación de Scanlines */
+@keyframes scanline {
+    from { background-position: 0 0; }
+    to { background-position: 0 -200px; } /* Mueve las líneas hacia arriba */
+}
+
+/* --- Diseño Responsive --- */
+@media (max-width: 880px) {
+    body {
+        /* En pantallas pequeñas, alinear el contenido arriba y añadir padding */
+        align-items: flex-start;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .main-container {
+        /* Apilar los elementos verticalmente */
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .pre-buttons-container {
+        flex-direction: column;
+    }
+
+    .theme-selector.is-open {
+        width: 80%;
+    }
+
+    .history-container {
+        /* Igualar el ancho de la calculadora y controlar la altura */
+        order: 1; /* Colocarlo después de la calculadora */
+        width: 320px;
+        height: auto;
+        max-height: 250px;
+    }
+
+    #theme-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
